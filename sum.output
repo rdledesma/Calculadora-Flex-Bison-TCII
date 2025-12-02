@@ -1,0 +1,100 @@
+Terminales no usados en la gramática
+
+    OTRO
+
+
+Gramática
+
+    0 $accept: input $end
+
+    1 input: ε
+    2      | input expr NL
+
+    3 expr: ENTERO
+    4     | expr MAS ENTERO
+
+
+Terminales con las reglas donde aparecen
+
+    $end (0) 0
+    error (256)
+    ENTERO <number> (258) 3 4
+    MAS (259) 4
+    NL (260) 2
+    OTRO (261)
+
+
+No terminales con las reglas donde aparecen
+
+    $accept (7)
+        on left: 0
+    input (8)
+        on left: 1 2
+        on right: 0 2
+    expr <number> (9)
+        on left: 3 4
+        on right: 2 4
+
+
+Estado 0
+
+    0 $accept: • input $end
+
+    $default  reduce usando la regla 1 (input)
+
+    input  ir al estado 1
+
+
+Estado 1
+
+    0 $accept: input • $end
+    2 input: input • expr NL
+
+    $end    desplazar e ir al estado 2
+    ENTERO  desplazar e ir al estado 3
+
+    expr  ir al estado 4
+
+
+Estado 2
+
+    0 $accept: input $end •
+
+    $default  aceptar
+
+
+Estado 3
+
+    3 expr: ENTERO •
+
+    $default  reduce usando la regla 3 (expr)
+
+
+Estado 4
+
+    2 input: input expr • NL
+    4 expr: expr • MAS ENTERO
+
+    MAS  desplazar e ir al estado 5
+    NL   desplazar e ir al estado 6
+
+
+Estado 5
+
+    4 expr: expr MAS • ENTERO
+
+    ENTERO  desplazar e ir al estado 7
+
+
+Estado 6
+
+    2 input: input expr NL •
+
+    $default  reduce usando la regla 2 (input)
+
+
+Estado 7
+
+    4 expr: expr MAS ENTERO •
+
+    $default  reduce usando la regla 4 (expr)
